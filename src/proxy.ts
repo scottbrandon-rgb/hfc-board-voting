@@ -47,7 +47,8 @@ export const config = {
     // health and one-time migration endpoints (they authenticate themselves
     // with CRON_SECRET, and callers have no session); and the app manifest,
     // service worker and icons, which phones fetch without the member's sign-in when adding the
-    // site to the home screen.
-    '/((?!_next/static|_next/image|api/cron|api/health|api/migrate|manifest\\.webmanifest|sw\\.js|icon|apple-icon|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
+    // site to the home screen; and shared motion links (/share/...), which message apps
+    // fetch without a session to build a link card showing only the motion's title.
+    '/((?!_next/static|_next/image|api/cron|api/health|api/migrate|share/|manifest\\.webmanifest|sw\\.js|icon|apple-icon|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
   ],
 };

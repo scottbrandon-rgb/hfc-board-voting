@@ -41,6 +41,7 @@ import { ProcedureButton } from './_components/procedure-actions';
 import { ExtendButton, ReferButton } from './_components/chair-tools';
 import { ArchiveButton } from './_components/archive-button';
 import { DraftActions } from './_components/draft-actions';
+import { ShareButton } from './_components/share-button';
 import { CommentForm } from './_components/comment-form';
 import { cn } from '@/lib/utils';
 
@@ -129,6 +130,9 @@ export default async function MotionPage({ params }: { params: Promise<{ id: str
               {motion.title}
             </h1>
             <StatusLine motion={motion} />
+            {isChair && motion.status !== 'draft' && (
+              <ShareButton motionId={motion.id} title={motion.title} />
+            )}
           </section>
 
           <Outcome motion={motion} roster={roster} />
